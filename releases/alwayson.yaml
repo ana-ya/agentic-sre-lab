@@ -28,6 +28,10 @@ spec:
         kind: HelmRepository
         name: triageagent
         namespace: flux-system
+  values:
+    image:
+      repository: ghcr.io/ana-ya/alwayson
+      digest: sha256:db445c784a70b186cf60338e2cfaf9cbc8a2f73413ea91546b8052b714883838
   install:
     remediation:
       retries: -1
