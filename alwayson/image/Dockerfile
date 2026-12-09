@@ -25,6 +25,7 @@ FROM quay.io/containers/kubernetes_mcp_server:v0.1.3 AS kubernetes
 
 # busybox: the entrypoint is a shell script (kubeconfig for the actor).
 FROM busybox:1.37-musl
+LABEL org.opencontainers.image.source="https://github.com/ana-ya/agentic-sre-lab"
 COPY --from=build /alwayson /usr/local/bin/alwayson
 COPY --from=ax /ax /usr/local/bin/ax
 COPY --from=github /server/github-mcp-server /usr/local/bin/github-mcp-server
