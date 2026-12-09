@@ -7,7 +7,7 @@ variable "cluster_name" {
 variable "oci_registry" {
   description = "OCI registry base URL"
   type        = string
-  default     = "oci://ghcr.io/den-vasyliev/abox"
+  default     = "oci://ghcr.io/ana-ya/agentic-sre-lab"
 }
 
 variable "releases_artifact" {
@@ -22,7 +22,7 @@ variable "releases_artifact" {
   # THIS BRANCH (feat/ax-studio) follows its own stream so that a plain
   # `make run` installs its bundle. When it is merged, set this back to the
   # target's stream ("releases-kagent-1.0" for kagent-1.0).
-  default = "releases-ax-studio"
+  default = "releases-agent-scheduler"
 }
 
 variable "releases_version" {
