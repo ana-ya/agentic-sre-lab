@@ -83,6 +83,9 @@ spec:
                 - --mcp-server=k8s=cmd:kubernetes-mcp-server --config /etc/alwayson/k8s-mcp.toml
                 - --mcp-server=gh=cmd:github-mcp-server stdio --read-only
                 - --xray-map={{ .Values.xrayMap }}
+                - --xray-memory-map=mem.alwayson-ate
+                - --reflection-prompt-seed=/etc/alwayson/reflection-system-prompt.md
+                - --chat-prompt-seed=/etc/alwayson/chat-system-prompt.md
                 env:
                 - {name: GEMINI_API_KEY, value: replaced-by-egress}
                 - {name: MCP_XRAY_TOKEN, value: replaced-by-egress}

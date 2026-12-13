@@ -36,6 +36,14 @@ COPY --chmod=0755 entrypoint.sh /entrypoint.sh
 RUN mkdir -p /etc/alwayson/conf.d \
     && chmod 0755 /etc/alwayson /etc/alwayson/conf.d
 COPY --from=build /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/ca-certificates.crt
+# Package official AlwaysOn system prompts
+COPY --from=build /src/docs/reflection-system-prompt.md /etc/alwayson/reflection-system-prompt.md
+COPY --from=build /src/docs/chat-system-prompt.md /etc/alwayson/chat-system-prompt.md
+
+# Allow non-root AX runtime state
+RUN mkdir -p /ax \
+    && chown 65532:65532 /ax \
+    && chmod 0755 /ax
 USER 65532:65532
 ENV HOME=/tmp
 ENTRYPOINT ["/entrypoint.sh"]

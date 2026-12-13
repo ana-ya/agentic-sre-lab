@@ -41,8 +41,8 @@ ALWAYSON_SRC ?= https://github.com/ana-ya/alwayson.git\#874bb454253c2baaac5890af
 ALWAYSON_PLATFORM ?= linux/arm64
 ALWAYSON_IMAGE ?= ghcr.io/ana-ya/alwayson
 ALWAYSON_CHART_REGISTRY ?= oci://ghcr.io/ana-ya/charts
-ALWAYSON_IMAGE_VERSION ?= 0.1.4-arm64
-ALWAYSON_CHART_VERSION ?= 0.1.2
+ALWAYSON_IMAGE_VERSION ?= 0.1.5-arm64
+ALWAYSON_CHART_VERSION ?= 0.1.3
 
 alwayson-publish:
 	docker buildx build --platform $(ALWAYSON_PLATFORM) \
