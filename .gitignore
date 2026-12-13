@@ -35,3 +35,4 @@ terraform.rc
 # Claude
 CLAUDE.md
 
+/bootstrap/abox-config
