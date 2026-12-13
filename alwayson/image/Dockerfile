@@ -33,6 +33,8 @@ COPY --from=kubernetes /app/kubernetes-mcp-server /usr/local/bin/kubernetes-mcp-
 COPY --chmod=0644 k8s-mcp.toml /etc/alwayson/k8s-mcp.toml
 # the mode of the checkout depends on the umask: set it here
 COPY --chmod=0755 entrypoint.sh /entrypoint.sh
+RUN mkdir -p /etc/alwayson/conf.d \
+    && chmod 0755 /etc/alwayson /etc/alwayson/conf.d
 USER 65532:65532
 ENV HOME=/tmp
 ENTRYPOINT ["/entrypoint.sh"]
