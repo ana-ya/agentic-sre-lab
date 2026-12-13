@@ -37,6 +37,7 @@ spec:
             - --mcp-server=xray={{ .Values.pod.xrayURL }}
             - --mcp-server=k8s=cmd:kubernetes-mcp-server --config /etc/alwayson/k8s-mcp.toml
             - --mcp-server=gh=cmd:github-mcp-server stdio --read-only
+            - --github-allow-owners={{ .Values.githubAllowOwners }}
             - --xray-map={{ .Values.xrayMap }}
           envFrom:
             - secretRef:

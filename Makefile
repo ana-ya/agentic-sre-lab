@@ -9,7 +9,8 @@ help:
 	@echo "  seed       - Create the kagent/Substrate Secrets (CA pools, DB passwords, OPENAI_API_KEY)"
 	@echo "  fix-egress - Repair nested-Docker egress (Codespaces) and verify nodes"
 	@echo "  alwayson-xray  - Give alwayson its x-ray keys (XRAY_ADMIN_TOKEN=...)"
-	@echo "  alwayson-publish - Build and push the alwayson image and chart"
+	@echo "  alwayson-publish - Build and push the custom AlwaysOn image"
+	@echo "  alwayson-chart-publish - Validate and publish the custom Helm chart"
 	@echo "  studio     - Install the AX CLI and AX Studio and (re)start Studio on :8080"
 
 run:
@@ -33,16 +34,29 @@ fix-egress:
 alwayson-xray:
 	@bash scripts/alwayson-xray.sh
 
-# Publishes ghcr.io/triageagent-dev/alwayson and charts/alwayson. Needs
-# docker and helm signed in to ghcr.io. Bump VERSION for a new release, then
-# alwayson/chart (version, image digest) and releases/alwayson.yaml.
-VERSION      ?= 0.1.1
-ALWAYSON_SRC ?= https://github.com/triageagent-dev/alwayson.git
+# Build and publish our customized AlwaysOn image and Helm chart.
+# Requires Docker and Helm authentication to GHCR.
+# Update the chart and HelmRelease image digests before packaging the chart.
+ALWAYSON_SRC ?= https://github.com/ana-ya/alwayson.git\#874bb454253c2baaac5890afc55b9b57975d5a17
+ALWAYSON_PLATFORM ?= linux/arm64
+ALWAYSON_IMAGE ?= ghcr.io/ana-ya/alwayson
+ALWAYSON_CHART_REGISTRY ?= oci://ghcr.io/ana-ya/charts
+ALWAYSON_IMAGE_VERSION ?= 0.1.4-arm64
+ALWAYSON_CHART_VERSION ?= 0.1.2
+
 alwayson-publish:
-	docker build --platform linux/amd64 --build-context alwayson=$(ALWAYSON_SRC) -t ghcr.io/triageagent-dev/alwayson:$(VERSION) alwayson/image
-	docker push ghcr.io/triageagent-dev/alwayson:$(VERSION)
-	helm package alwayson/chart --version $(VERSION) -d /tmp
-	helm push /tmp/alwayson-$(VERSION).tgz oci://ghcr.io/triageagent-dev/charts
+	docker buildx build --platform $(ALWAYSON_PLATFORM) \
+		--build-context 'alwayson=$(ALWAYSON_SRC)' \
+		-t $(ALWAYSON_IMAGE):$(ALWAYSON_IMAGE_VERSION) \
+		--load alwayson/image
+	docker push $(ALWAYSON_IMAGE):$(ALWAYSON_IMAGE_VERSION)
+	@echo "Update both Helm image digests from the published OCI index before publishing the chart."
+	@echo "Run make alwayson-chart-publish after updating and validating the chart."
+
+alwayson-chart-publish:
+	helm lint alwayson/chart
+	helm package alwayson/chart --version $(ALWAYSON_CHART_VERSION) -d /tmp
+	helm push /tmp/alwayson-$(ALWAYSON_CHART_VERSION).tgz $(ALWAYSON_CHART_REGISTRY)
 
 tofu:
 	@cd bootstrap && tofu init
@@ -67,4 +81,4 @@ push:
 studio:
 	@bash scripts/ax.sh
 
-.PHONY: alwayson-xray alwayson-publish studio
+.PHONY: alwayson-xray alwayson-publish alwayson-chart-publish studio

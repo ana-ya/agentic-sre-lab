@@ -1,7 +1,8 @@
 image:
   repository: ghcr.io/ana-ya/alwayson
-  digest: sha256:9073b093095995d409257f86cd1fb3e8753a0f887d5ce4cef78c1e0a6146a1da
+  digest: sha256:7f8368901d90467fafc547d221f29dad68c7d39679c71dcd311d66a95a28d5be
 workspace: abox
+githubAllowOwners: "triageagent-dev,ana-ya"
 xrayMap: trial-triage-services
 pod:
   # In-cluster, with the pod's own x-ray key (Secret alwayson-xray).
