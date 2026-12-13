@@ -31,7 +31,7 @@ spec:
   values:
     image:
       repository: ghcr.io/ana-ya/alwayson
-      digest: sha256:db445c784a70b186cf60338e2cfaf9cbc8a2f73413ea91546b8052b714883838
+      digest: sha256:9f3428c4adfcc43148205ba473b4c8c2df0b42f14e9720f0328792447771c04d
   install:
     remediation:
       retries: -1
