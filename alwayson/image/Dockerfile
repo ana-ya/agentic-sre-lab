@@ -35,6 +35,7 @@ COPY --chmod=0644 k8s-mcp.toml /etc/alwayson/k8s-mcp.toml
 COPY --chmod=0755 entrypoint.sh /entrypoint.sh
 RUN mkdir -p /etc/alwayson/conf.d \
     && chmod 0755 /etc/alwayson /etc/alwayson/conf.d
+COPY --from=build /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/ca-certificates.crt
 USER 65532:65532
 ENV HOME=/tmp
 ENTRYPOINT ["/entrypoint.sh"]
