@@ -40,6 +40,9 @@ spec:
             - --github-allow-owners={{ .Values.githubAllowOwners }}
             - --xray-map={{ .Values.xrayMap }}
             - --xray-memory-map=mem.alwayson
+            - --reflection-model={{ .Values.reflectionModel }}
+            - --reflection-interval={{ .Values.reflectionInterval }}
+            - --reflection-check-interval={{ .Values.reflectionCheckInterval }}
             - --reflection-prompt-seed=/etc/alwayson/reflection-system-prompt.md
             - --chat-prompt-seed=/etc/alwayson/chat-system-prompt.md
           envFrom:

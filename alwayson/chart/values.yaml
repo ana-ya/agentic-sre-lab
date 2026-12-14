@@ -4,6 +4,9 @@ image:
 workspace: abox
 githubAllowOwners: "triageagent-dev,ana-ya"
 xrayMap: trial-triage-services
+reflectionModel: "gemini-3-flash-preview"
+reflectionInterval: "5m"
+reflectionCheckInterval: "1m"
 pod:
   # In-cluster, with the pod's own x-ray key (Secret alwayson-xray).
   xrayURL: http://xray.xray.svc.cluster.local/mcp/t/alwayson

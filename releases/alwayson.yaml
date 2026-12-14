@@ -45,13 +45,16 @@ spec:
   chart:
     spec:
       chart: alwayson
-      version: "0.1.3"
+      version: "0.1.4"
       sourceRef:
         kind: HelmRepository
         name: alwayson-custom
         namespace: flux-system
   values:
     githubAllowOwners: "triageagent-dev,ana-ya"
+    reflectionModel: "gemini-3-flash-preview"
+    reflectionInterval: "5m"
+    reflectionCheckInterval: "1m"
     image:
       repository: ghcr.io/ana-ya/alwayson
       digest: sha256:37618decb84a6372e1456d84db64026ed3dc51df2350007c4597e0d23dee174c
