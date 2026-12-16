@@ -32,6 +32,12 @@ spec:
             - --log-format=json
             - --gemini
             - --gemini-auth=apikey
+            - --scheduler-enabled
+            {{- if .Values.maxAX.enabled }}
+            - --max-ax-enabled
+            - --max-ax-endpoint={{ .Values.maxAX.endpoint }}
+            - --max-ax-allowed={{ .Values.maxAX.allowed }}
+            {{- end }}
             - --workspace={{ .Values.workspace }}
             - --mcp-listen=:8090
             - --mcp-server=xray={{ .Values.pod.xrayURL }}
