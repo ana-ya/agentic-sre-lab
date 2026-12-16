@@ -50,6 +50,7 @@ resource "kubectl_manifest" "rsip" {
         # bundle. Widen this again once those tags are gone from the registry
         # and main cuts its next release.
         includeTag: '${var.releases_filter}'
+        semver: ">=0.1.0"
         limit: 1
       defaultValues:
         tag: "${var.releases_version}"
