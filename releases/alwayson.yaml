@@ -53,8 +53,8 @@ spec:
   values:
     githubAllowOwners: "triageagent-dev,ana-ya"
     reflectionModel: "gemini-3-flash-preview"
-    reflectionInterval: "5m"
-    reflectionCheckInterval: "1m"
+    reflectionInterval: "3h"
+    reflectionCheckInterval: "10m"
     image:
       repository: ghcr.io/ana-ya/alwayson
       digest: sha256:6027f281c1349d7cd5a563be1cd2aee08d1b9d245b4bfb9c4b793ee339bc2d2f

@@ -1,0 +1,37 @@
+[
+  {
+    "name": "alwayson",
+    "calls": ["xray", "kubernetes-api", "github-api", "gemini-api"],
+    "called_by": []
+  },
+  {
+    "name": "xray",
+    "calls": ["embedding-model"],
+    "called_by": ["alwayson"]
+  },
+  {
+    "name": "embedding-model",
+    "calls": [],
+    "called_by": ["xray"]
+  },
+  {
+    "name": "kubernetes-api",
+    "calls": [],
+    "called_by": ["alwayson"]
+  },
+  {
+    "name": "github-api",
+    "calls": [],
+    "called_by": ["alwayson"]
+  },
+  {
+    "name": "gemini-api",
+    "calls": [],
+    "called_by": ["alwayson"]
+  },
+  {
+    "name": "ego",
+    "calls": [],
+    "called_by": []
+  }
+]
