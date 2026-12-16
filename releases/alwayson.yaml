@@ -45,7 +45,7 @@ spec:
   chart:
     spec:
       chart: alwayson
-      version: "0.1.4"
+      version: "0.1.5"
       sourceRef:
         kind: HelmRepository
         name: alwayson-custom
@@ -57,7 +57,7 @@ spec:
     reflectionCheckInterval: "1m"
     image:
       repository: ghcr.io/ana-ya/alwayson
-      digest: sha256:37618decb84a6372e1456d84db64026ed3dc51df2350007c4597e0d23dee174c
+      digest: sha256:6027f281c1349d7cd5a563be1cd2aee08d1b9d245b4bfb9c4b793ee339bc2d2f
   install:
     remediation:
       retries: -1

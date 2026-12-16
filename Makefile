@@ -37,12 +37,12 @@ alwayson-xray:
 # Build and publish our customized AlwaysOn image and Helm chart.
 # Requires Docker and Helm authentication to GHCR.
 # Update the chart and HelmRelease image digests before packaging the chart.
-ALWAYSON_SRC ?= https://github.com/ana-ya/alwayson.git\#874bb454253c2baaac5890afc55b9b57975d5a17
+ALWAYSON_SRC ?= https://github.com/ana-ya/alwayson.git\#5fe24c75a0e9c402aab37494e6a313e0353640a0
 ALWAYSON_PLATFORM ?= linux/arm64
 ALWAYSON_IMAGE ?= ghcr.io/ana-ya/alwayson
 ALWAYSON_CHART_REGISTRY ?= oci://ghcr.io/ana-ya/charts
-ALWAYSON_IMAGE_VERSION ?= 0.1.5-arm64
-ALWAYSON_CHART_VERSION ?= 0.1.4
+ALWAYSON_IMAGE_VERSION ?= 0.1.6-arm64
+ALWAYSON_CHART_VERSION ?= 0.1.5
 
 alwayson-publish:
 	docker buildx build --platform $(ALWAYSON_PLATFORM) \
